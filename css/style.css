@@ -1,0 +1,376 @@
+/* ============================================================
+   Amanda — Personal Portfolio  ·  Figma to HTML
+   配色 / 字号取自 Figma 导出的四张设计稿
+   ============================================================ */
+
+:root {
+  --ink: #12302F;          /* 深墨绿：标题 / 主文字 / 按钮 */
+  --ink-2: #40605C;        /* 次级文字 */
+  --hero-bg: #B2CED2;      /* 首页雾蓝绿 */
+  --about-bg: #C9EEE4;     /* 关于页薄荷绿 */
+  --cream: #FFFDF8;        /* 项目页米白 */
+  --yellow: #FFE49E;       /* 暖黄 */
+  --pink: #FFB3C1;         /* 粉 */
+  --blue: #A9D8F0;         /* 浅蓝 */
+  --contact-bg: #555555;  /* 联系页深灰 */
+  --white: #FFFFFF;
+  --serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--sans);
+  color: var(--ink);
+  background: var(--hero-bg);
+}
+
+img { display: block; }
+
+/* ================= 导航 ================= */
+.nav {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 34px 70px;
+}
+
+.nav .logo {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 30px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.nav-links { display: flex; gap: 52px; }
+
+.nav-links a {
+  font-size: 19px;
+  color: var(--ink);
+  text-decoration: none;
+  padding-bottom: 6px;
+}
+
+.nav-links a.active {
+  border-bottom: 2px solid var(--ink);
+}
+
+/* ================= 视图切换 ================= */
+.view { display: none; position: relative; }
+.view.current { display: block; }
+
+/* ================= 首页 Hero ================= */
+.hero {
+  min-height: 900px;
+  background: var(--hero-bg);
+  overflow: hidden;
+}
+
+.hero-banner {
+  position: absolute;
+  z-index: 0;
+  right: -120px;
+  top: 280px;
+  width: 1050px;
+  height: 250px;
+  background: var(--contact-bg);
+  transform: rotate(-6deg);
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 1;
+  padding: 190px 70px 0;
+  max-width: 640px;
+}
+
+.hero-tagline {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--ink-2);
+  letter-spacing: 0.02em;
+}
+
+.hero-title {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 150px;
+  line-height: 0.95;
+  color: var(--white);
+  margin: 24px 0 32px;
+}
+
+.hero-bio {
+  font-size: 21px;
+  line-height: 36px;
+  color: var(--ink-2);
+  max-width: 620px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 24px;
+  margin-top: 42px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 18px 36px;
+  font-size: 18px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.btn-solid {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.btn-outline {
+  border: 2px solid var(--ink);
+  color: var(--ink);
+  background: transparent;
+}
+
+/* 右侧拍立得拼贴 */
+.hero-collage { position: absolute; inset: 0; z-index: 1; }
+
+.polaroid {
+  position: absolute;
+  background: var(--white);
+  padding: 18px 18px 30px;
+  border-radius: 6px;
+  box-shadow: 0 18px 30px rgba(0, 0, 0, 0.18);
+}
+
+.polaroid img {
+  width: 100%;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+.polaroid figcaption {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 24px;
+  text-align: center;
+  color: var(--ink);
+  margin-top: 14px;
+}
+
+.polaroid-portrait {
+  width: 290px;
+  top: 300px;
+  left: 675px;
+  transform: rotate(5deg);
+}
+.polaroid-portrait img { height: 250px; }
+
+.polaroid-food {
+  width: 320px;
+  top: 195px;
+  left: 955px;
+  transform: rotate(-4deg);
+}
+.polaroid-food img { height: 280px; }
+
+.polaroid-video {
+  width: 250px;
+  top: 520px;
+  left: 1160px;
+  transform: rotate(3deg);
+}
+.polaroid-video img { height: 210px; }
+
+.open-badge {
+  position: absolute;
+  top: 690px;
+  left: 640px;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: var(--pink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+/* ================= About ================= */
+.about {
+  min-height: 100vh;
+  background: var(--about-bg);
+  padding: 95px 80px 80px 300px;
+}
+
+.section-title {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 92px;
+  color: var(--ink);
+  margin-bottom: 50px;
+}
+
+.about-text p {
+  font-family: var(--serif);
+  font-size: 30px;
+  line-height: 46px;
+  color: var(--ink-2);
+  max-width: 880px;
+  margin-bottom: 34px;
+}
+
+.about-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  margin-top: 30px;
+}
+
+.pill {
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 13px 28px;
+  font-size: 20px;
+  color: var(--ink);
+}
+
+.pill-yellow { background: var(--yellow); }
+.pill-pink { background: var(--pink); }
+.pill-blue { background: var(--blue); }
+
+/* ================= Projects ================= */
+.projects {
+  min-height: 1482px;
+  background: var(--cream);
+  padding: 83px 80px 100px;
+}
+
+.projects .section-title { margin-bottom: 32px; }
+
+.card {
+  border: 1.5px solid var(--ink);
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--white);
+  display: flex;
+  flex-direction: column;
+}
+
+.card-wide { margin-bottom: 50px; }
+
+.card-img {
+  width: 100%;
+  object-fit: cover;
+}
+
+.card-wide .card-img { height: 410px; }
+
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+.card-grid .card-img { height: 330px; }
+
+.card-panel { padding: 34px 34px 30px; flex: 1; }
+
+.panel-yellow { background: var(--yellow); }
+.panel-pink { background: var(--pink); }
+.panel-blue { background: var(--blue); }
+
+.card-title {
+  font-family: var(--serif);
+  font-size: 34px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 14px;
+}
+
+.card-desc {
+  font-size: 19px;
+  line-height: 29px;
+  color: var(--ink-2);
+  margin-bottom: 16px;
+}
+
+.card-role { font-size: 18px; color: var(--ink-2); }
+.card-role strong { color: var(--ink); }
+
+/* ================= Contact ================= */
+.contact {
+  min-height: 100vh;
+  background: var(--contact-bg);
+  padding: 90px 80px;
+}
+
+.contact-title {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 92px;
+  color: var(--white);
+}
+
+.contact-sub {
+  font-size: 26px;
+  color: var(--white);
+  margin: 24px 0 42px;
+}
+
+.contact-btn {
+  display: inline-block;
+  background: var(--yellow);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 18px 36px;
+  font-size: 20px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* ================= 响应式 ================= */
+@media (max-width: 1100px) {
+  .hero-collage { display: none; }
+  .hero-banner { display: none; }
+  .about { padding-left: 80px; }
+  .card-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 720px) {
+  .nav { padding: 24px 24px; }
+  .nav-links { gap: 24px; }
+
+  .hero-copy { padding: 130px 24px 0; }
+  .hero-title { font-size: 80px; }
+  .hero-bio { font-size: 18px; line-height: 30px; }
+  .hero-actions { flex-direction: column; align-items: flex-start; gap: 16px; }
+
+  .about { padding: 80px 24px; }
+  .section-title { font-size: 52px; }
+  .about-text p { font-size: 22px; line-height: 34px; }
+
+  .projects { padding: 60px 24px 80px; }
+  .card-wide .card-img { height: 240px; }
+  .card-grid .card-img { height: 220px; }
+
+  .contact { padding: 80px 24px; }
+  .contact-title { font-size: 46px; }
+  .contact-sub { font-size: 18px; }
+}

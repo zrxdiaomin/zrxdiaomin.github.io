@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amanda — Photographer & Video Editor</title>
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&family=Inter:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ===== 导航 ===== -->
+<nav class="nav">
+  <a class="logo" href="#/">Amanda</a>
+  <div class="nav-links">
+    <a href="#/about" data-route="about">About</a>
+    <a href="#/projects" data-route="projects">Projects</a>
+    <a href="#/contact" data-route="contact">Contact</a>
+  </div>
+</nav>
+
+<!-- ===== 视图：Home / Hero ===== -->
+<main class="view hero current" id="view-home">
+  <div class="hero-banner" aria-hidden="true"></div>
+
+  <div class="hero-copy">
+    <p class="hero-tagline">Photographer &amp; video editor</p>
+    <h1 class="hero-title">Amanda</h1>
+    <p class="hero-bio">
+      Hi, I&rsquo;m Amanda. I&rsquo;m a free-spirited photographer
+      who loves portraits, good food, and editing videos.
+      I&rsquo;m a little different, with interests all over the map
+      , and I wouldn&rsquo;t have it any other way.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-solid" href="#/projects">View my work</a>
+      <a class="btn btn-outline" href="#/contact">Contact me</a>
+    </div>
+  </div>
+
+  <div class="hero-collage">
+    <figure class="polaroid polaroid-portrait">
+      <img src="assets/hero-portrait.jpg" alt="Portrait photography collage">
+      <figcaption>Portrait</figcaption>
+    </figure>
+    <figure class="polaroid polaroid-food">
+      <img src="assets/hero-food.jpg" alt="Food photography collage">
+      <figcaption>Food</figcaption>
+    </figure>
+    <figure class="polaroid polaroid-video">
+      <img src="assets/hero-video.jpg" alt="Video editing collage">
+      <figcaption>Video</figcaption>
+    </figure>
+    <div class="open-badge">Open to<br>work</div>
+  </div>
+</main>
+
+<!-- ===== 视图：About ===== -->
+<main class="view about" id="view-about">
+  <h1 class="section-title">About me</h1>
+  <div class="about-text">
+    <p>I like to record every beautiful moment with my camera. At the same time, I also think that editing and retouching can make these more exquisite</p>
+    <p>I enjoy going to different restaurants to taste novel dishes. I also work with models to create beautiful photography works and edit what interests me.</p>
+  </div>
+  <div class="about-pills">
+    <span class="pill pill-yellow">Portrait</span>
+    <span class="pill pill-pink">Recommended foods</span>
+    <span class="pill pill-blue">Video editing</span>
+  </div>
+</main>
+
+<!-- ===== 视图：Projects ===== -->
+<main class="view projects" id="view-projects">
+  <h1 class="section-title">Projects</h1>
+
+  <article class="card card-wide">
+    <img class="card-img" src="assets/proj-camera.jpg" alt="Camera and photography gear on a bed">
+    <div class="card-panel panel-yellow">
+      <h2 class="card-title">Portrait Series</h2>
+      <p class="card-desc">Portraits of models, shot with a focus on light and shadow. Each model gets a different style that suits them.</p>
+      <p class="card-role"><strong>Role:</strong> photographer</p>
+    </div>
+  </article>
+
+  <div class="card-grid">
+    <article class="card">
+      <img class="card-img" src="assets/proj-food.jpg" alt="Collage of recommended dishes">
+      <div class="card-panel panel-pink">
+        <h2 class="card-title">Recommended foods</h2>
+        <p class="card-role"><strong>Role：</strong>photographer, writer</p>
+      </div>
+    </article>
+    <article class="card">
+      <img class="card-img" src="assets/proj-video.jpg" alt="Still from a short video edit">
+      <div class="card-panel panel-blue">
+        <h2 class="card-title">Short Video Edit</h2>
+        <p class="card-desc">Video edits of celebrities I like, built around music, rhythm, and my favorite moments.</p>
+        <p class="card-role"><strong>Role：</strong>editor</p>
+      </div>
+    </article>
+  </div>
+</main>
+
+<!-- ===== 视图：Contact ===== -->
+<main class="view contact" id="view-contact">
+  <h1 class="contact-title">Let&rsquo;s work together</h1>
+  <p class="contact-sub">Got a shoot, an edit, or an idea? Send me a message.</p>
+  <a class="contact-btn" href="#">WeChat：zrx200328</a>
+</main>
+
+<script>
+  // ===== hash 路由：#/ 首页，#/about 关于，#/projects 项目，#/contact 联系 =====
+  var routes = {
+    '': 'view-home',
+    '#/': 'view-home',
+    '#/about': 'view-about',
+    '#/projects': 'view-projects',
+    '#/contact': 'view-contact'
+  };
+  function router() {
+    var hash = location.hash || '#/';
+    var id = routes[hash] || 'view-home';
+    document.querySelectorAll('.view').forEach(function (v) {
+      v.classList.toggle('current', v.id === id);
+    });
+    document.querySelectorAll('.nav-links a').forEach(function (a) {
+      a.classList.toggle('active', a.getAttribute('href') === hash);
+    });
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', router);
+  router();
+</script>
+</body>
+</html>
