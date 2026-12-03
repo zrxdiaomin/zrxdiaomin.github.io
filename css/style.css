@@ -345,12 +345,196 @@ img { display: block; }
   text-decoration: none;
 }
 
+/* ================= How can I help ================= */
+.help {
+  min-height: 100vh;
+  background: var(--cream);
+  padding: 140px 80px 100px;
+}
+
+.help-title {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 88px;
+  line-height: 1.05;
+  color: var(--ink);
+  max-width: 1000px;
+}
+
+.help-intro {
+  font-size: 22px;
+  line-height: 35px;
+  color: var(--ink-2);
+  max-width: 780px;
+  margin: 26px 0 56px;
+}
+
+.help-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.help-card {
+  background: var(--white);
+  border: 1.5px solid var(--ink);
+  border-radius: 18px;
+  padding: 30px 30px 28px;
+  display: flex;
+  flex-direction: column;
+}
+
+.help-shoot { border-top: 10px solid var(--yellow); }
+.help-food { border-top: 10px solid var(--pink); }
+.help-edit { border-top: 10px solid var(--blue); }
+
+.help-num {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 19px;
+  color: var(--ink-2);
+}
+
+.help-card-title {
+  font-family: var(--serif);
+  font-size: 31px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink);
+  margin: 10px 0 16px;
+}
+
+.help-desc {
+  font-size: 17px;
+  line-height: 28px;
+  color: var(--ink-2);
+}
+
+.help-line {
+  font-size: 15.5px;
+  line-height: 24px;
+  color: var(--ink-2);
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px dashed rgba(18, 48, 47, 0.28);
+}
+
+.help-line + .help-line { margin-top: 12px; padding-top: 0; border-top: none; }
+
+.help-label {
+  display: block;
+  font-weight: 600;
+  color: var(--ink);
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+/* 联系区 */
+.help-contact {
+  margin-top: 56px;
+  background: var(--ink);
+  border-radius: 18px;
+  padding: 46px 50px;
+  display: flex;
+  gap: 50px;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.help-contact-main { max-width: 560px; }
+
+.help-contact-title {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 42px;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.help-contact-sub {
+  font-size: 18px;
+  line-height: 29px;
+  color: rgba(255, 255, 255, 0.78);
+  margin: 14px 0 24px;
+}
+
+.help-channels { display: flex; flex-wrap: wrap; gap: 14px; }
+
+.help-channel {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: var(--white);
+  color: var(--ink);
+  border-radius: 14px;
+  padding: 14px 22px;
+  text-decoration: none;
+  min-width: 250px;
+}
+
+.help-channel-label {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.help-channel-value { font-size: 19px; font-weight: 600; }
+
+.help-contact-side {
+  min-width: 260px;
+  color: var(--white);
+}
+
+.help-side-title {
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.help-list {
+  list-style: none;
+  font-size: 16px;
+  line-height: 26px;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.help-list li { position: relative; padding-left: 18px; margin-bottom: 8px; }
+
+.help-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--yellow);
+}
+
+.help-reply {
+  font-size: 16px;
+  line-height: 27px;
+  color: rgba(255, 255, 255, 0.78);
+  margin-top: 22px;
+  max-width: 520px;
+}
+
 /* ================= 响应式 ================= */
 @media (max-width: 1100px) {
   .hero-collage { display: none; }
   .hero-banner { display: none; }
   .about { padding-left: 80px; }
   .card-grid { grid-template-columns: 1fr; }
+  .help-grid { grid-template-columns: 1fr; }
+  .help { padding: 130px 60px 90px; }
+  .help-title { font-size: 62px; }
+  .help-contact { padding: 38px 34px; }
 }
 
 @media (max-width: 720px) {
@@ -373,4 +557,17 @@ img { display: block; }
   .contact { padding: 80px 24px; }
   .contact-title { font-size: 46px; }
   .contact-sub { font-size: 18px; }
+
+  .nav-links a { font-size: 15px; }
+  .nav-links { gap: 16px; }
+
+  .help { padding: 120px 24px 70px; }
+  .help-title { font-size: 40px; }
+  .help-intro { font-size: 18px; line-height: 30px; margin-bottom: 36px; }
+  .help-card { padding: 26px 22px 24px; }
+  .help-card-title { font-size: 26px; }
+  .help-desc { font-size: 16px; line-height: 26px; }
+  .help-contact { padding: 30px 24px; gap: 28px; }
+  .help-contact-title { font-size: 32px; }
+  .help-channel { min-width: 100%; }
 }

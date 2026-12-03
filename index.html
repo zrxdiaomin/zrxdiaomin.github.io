@@ -16,6 +16,7 @@
   <div class="nav-links">
     <a href="#/about" data-route="about">About</a>
     <a href="#/projects" data-route="projects">Projects</a>
+    <a href="#/help" data-route="help">How can I help</a>
     <a href="#/contact" data-route="contact">Contact</a>
   </div>
 </nav>
@@ -35,7 +36,7 @@
     </p>
     <div class="hero-actions">
       <a class="btn btn-solid" href="#/projects">View my work</a>
-      <a class="btn btn-outline" href="#/contact">Contact me</a>
+      <a class="btn btn-outline" href="#/help">How can I help you</a>
     </div>
   </div>
 
@@ -102,6 +103,83 @@
   </div>
 </main>
 
+<!-- ===== 视图：How can I help ===== -->
+<main class="view help" id="view-help">
+  <h1 class="help-title">How can I help you?</h1>
+  <p class="help-intro">
+    Three things I&rsquo;m good at, and I&rsquo;m happy to share them. You don&rsquo;t
+    need a finished plan first &mdash; tell me roughly what you want and we&rsquo;ll work it out.
+  </p>
+
+  <div class="help-grid">
+
+    <article class="help-card help-shoot">
+      <p class="help-num">01</p>
+      <h2 class="help-card-title">Take your photos</h2>
+      <p class="help-desc">
+        Portraits are what I shoot most &mdash; I work with models on styled sets and
+        care a lot about light and shadow. I can shoot your portraits, cover a small
+        event, or teach you the basics so you can shoot your own.
+      </p>
+      <p class="help-line"><span class="help-label">Good for</span>portrait shoots, small events, camera basics</p>
+      <p class="help-line"><span class="help-label">What I need from you</span>a date, a place, and two or three photos you like</p>
+    </article>
+
+    <article class="help-card help-food">
+      <p class="help-num">02</p>
+      <h2 class="help-card-title">Find you somewhere to eat</h2>
+      <p class="help-desc">
+        I collect restaurants the way other people collect playlists &mdash; places
+        around the corner, places across the city, and far too many delivery options.
+        Tell me what you feel like and I&rsquo;ll point you somewhere good.
+      </p>
+      <p class="help-line"><span class="help-label">Good for</span>restaurant picks, delivery choices, planning a meal out</p>
+      <p class="help-line"><span class="help-label">What I need from you</span>your budget, the area, and how many people</p>
+    </article>
+
+    <article class="help-card help-edit">
+      <p class="help-num">03</p>
+      <h2 class="help-card-title">Edit your video</h2>
+      <p class="help-desc">
+        I cut short videos built around music and rhythm &mdash; trimming, pacing,
+        sound and colour. I can edit your footage for you, or walk you through the same
+        steps so you can do the next one yourself.
+      </p>
+      <p class="help-line"><span class="help-label">Good for</span>editing your footage, learning the workflow, feedback on a rough cut</p>
+      <p class="help-line"><span class="help-label">What I need from you</span>the footage, a song or reference, and your deadline</p>
+    </article>
+
+  </div>
+
+  <section class="help-contact">
+    <div class="help-contact-main">
+      <h2 class="help-contact-title">How to reach me</h2>
+      <p class="help-contact-sub">
+        WeChat is the fastest way to get me. Add me and say what you need in the first
+        message &mdash; not just &ldquo;hi&rdquo;, so I can answer straight away.
+      </p>
+      <div class="help-channels">
+        <a class="help-channel" href="#/contact">
+          <span class="help-channel-label">WeChat</span>
+          <span class="help-channel-value">zrx200328</span>
+        </a>
+      </div>
+      <p class="help-reply">
+        I check messages after school, so give me a day or two. If I can&rsquo;t do it,
+        I&rsquo;ll tell you straight away rather than leave you waiting.
+      </p>
+    </div>
+    <div class="help-contact-side">
+      <p class="help-side-title">So I can answer in one go, tell me:</p>
+      <ul class="help-list">
+        <li>Which one you need &mdash; photos, food or editing</li>
+        <li>Roughly when, and where</li>
+        <li>What you already have &mdash; a camera, footage, a hungry group</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
 <!-- ===== 视图：Contact ===== -->
 <main class="view contact" id="view-contact">
   <h1 class="contact-title">Let&rsquo;s work together</h1>
@@ -110,12 +188,13 @@
 </main>
 
 <script>
-  // ===== hash 路由：#/ 首页，#/about 关于，#/projects 项目，#/contact 联系 =====
+  // ===== hash 路由：#/ 首页，#/about 关于，#/projects 项目，#/help 我能帮你什么，#/contact 联系 =====
   var routes = {
     '': 'view-home',
     '#/': 'view-home',
     '#/about': 'view-about',
     '#/projects': 'view-projects',
+    '#/help': 'view-help',
     '#/contact': 'view-contact'
   };
   function router() {
