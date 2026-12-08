@@ -55,6 +55,42 @@
     </figure>
     <div class="open-badge">Open to<br>work</div>
   </div>
+
+  <!-- ===== 交互实验区：摄影对焦、曝光与快门 ===== -->
+  <section class="photo-lab" id="photo-lab" aria-labelledby="photo-lab-title">
+    <div class="lab-intro">
+      <p class="lab-kicker">Interactive photo lab</p>
+      <h2 class="lab-title" id="photo-lab-title">Play with the light.</h2>
+      <p class="lab-desc">Move over the photo to focus, click to lock it, then find your favourite exposure and colour grade before pressing the shutter.</p>
+
+      <div class="lab-controls">
+        <label class="lab-label" for="exposure">
+          <span>Exposure</span>
+          <output id="exposure-value" for="exposure">0.0 EV</output>
+        </label>
+        <input class="exposure-slider" id="exposure" type="range" min="-2" max="2" step="0.1" value="0" aria-label="Exposure compensation">
+
+        <div class="grade-buttons" role="group" aria-label="Colour grade">
+          <button class="grade-btn active" type="button" data-grade="film" aria-pressed="true"><span>Film</span></button>
+          <button class="grade-btn" type="button" data-grade="warm" aria-pressed="false"><span>Warm</span></button>
+          <button class="grade-btn" type="button" data-grade="cool" aria-pressed="false"><span>Cool</span></button>
+        </div>
+
+        <button class="shutter-btn" id="shutter" type="button"><span>Take a photo</span></button>
+        <p class="lab-status" id="lab-status" role="status">Ready — move over the photo to find your focus.</p>
+      </div>
+    </div>
+
+    <div class="lab-stage" id="lab-stage" tabindex="0" role="button" aria-label="Interactive photo. Move to focus, click or press Enter to lock focus.">
+      <img class="lab-photo" id="lab-photo" src="assets/hero-portrait.jpg" alt="Portrait collage used for the interactive photography experiment">
+      <div class="focus-ring" id="focus-ring" aria-hidden="true"><span></span></div>
+      <div class="camera-flash" id="camera-flash" aria-hidden="true"></div>
+      <div class="lab-stage-bar">
+        <span id="focus-status">FOCUS · FREE</span>
+        <span id="shot-count">SHOTS · 00</span>
+      </div>
+    </div>
+  </section>
 </main>
 
 <!-- ===== 视图：About ===== -->
@@ -210,6 +246,86 @@
   }
   window.addEventListener('hashchange', router);
   router();
+
+  // ===== Photo Lab：对焦、曝光、色调与快门交互 =====
+  var stage = document.getElementById('lab-stage');
+  if (stage) {
+    var photo = document.getElementById('lab-photo');
+    var focusRing = document.getElementById('focus-ring');
+    var focusStatus = document.getElementById('focus-status');
+    var exposure = document.getElementById('exposure');
+    var exposureValue = document.getElementById('exposure-value');
+    var shutter = document.getElementById('shutter');
+    var flash = document.getElementById('camera-flash');
+    var labStatus = document.getElementById('lab-status');
+    var shotCount = document.getElementById('shot-count');
+    var gradeButtons = document.querySelectorAll('.grade-btn');
+    var currentGrade = 'film';
+    var focusLocked = false;
+    var shots = 0;
+    var gradeFilters = {
+      film: 'sepia(0.18) saturate(0.88) contrast(1.06)',
+      warm: 'sepia(0.3) saturate(1.16) contrast(1.03)',
+      cool: 'saturate(0.86) hue-rotate(12deg) contrast(1.05)'
+    };
+
+    function updatePhoto() {
+      var brightness = 1 + Number(exposure.value) * 0.18;
+      photo.style.filter = gradeFilters[currentGrade] + ' brightness(' + brightness.toFixed(2) + ')';
+      exposureValue.textContent = (Number(exposure.value) > 0 ? '+' : '') + Number(exposure.value).toFixed(1) + ' EV';
+    }
+
+    function setFocusLocked(locked) {
+      focusLocked = locked;
+      stage.classList.toggle('focus-locked', locked);
+      focusStatus.textContent = locked ? 'FOCUS · LOCKED' : 'FOCUS · FREE';
+      labStatus.textContent = locked ? 'Focus locked — adjust the light, then take your photo.' : 'Focus released — move over the photo to find a new point.';
+    }
+
+    exposure.addEventListener('input', updatePhoto);
+
+    gradeButtons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        currentGrade = button.getAttribute('data-grade');
+        gradeButtons.forEach(function (item) {
+          var selected = item === button;
+          item.classList.toggle('active', selected);
+          item.setAttribute('aria-pressed', String(selected));
+        });
+        updatePhoto();
+        labStatus.textContent = button.textContent.trim() + ' grade selected — try the shutter when you are ready.';
+      });
+    });
+
+    stage.addEventListener('pointermove', function (event) {
+      if (focusLocked) return;
+      var rect = stage.getBoundingClientRect();
+      focusRing.style.left = (event.clientX - rect.left) + 'px';
+      focusRing.style.top = (event.clientY - rect.top) + 'px';
+    });
+
+    stage.addEventListener('click', function () {
+      setFocusLocked(!focusLocked);
+    });
+
+    stage.addEventListener('keydown', function (event) {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        setFocusLocked(!focusLocked);
+      }
+    });
+
+    shutter.addEventListener('click', function () {
+      shots += 1;
+      shotCount.textContent = 'SHOTS · ' + String(shots).padStart(2, '0');
+      flash.classList.remove('fire');
+      void flash.offsetWidth;
+      flash.classList.add('fire');
+      labStatus.textContent = 'Photo ' + shots + ' captured · ' + currentGrade.toUpperCase() + ' · ' + exposureValue.textContent + (focusLocked ? ' · focus locked' : '');
+    });
+
+    updatePhoto();
+  }
 </script>
 </body>
 </html>
